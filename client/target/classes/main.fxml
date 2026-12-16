@@ -43,6 +43,9 @@
             </padding>
             <Label text="Пошаговое выполнение:"/>
             <TableView fx:id="resultTable" VBox.vgrow="ALWAYS">
+                <placeholder>
+                    <Label text="Нет данных для отображения"/>
+                </placeholder>
                 <columns>
                     <TableColumn fx:id="stepCol" text="Шаг" prefWidth="60"/>
                     <TableColumn fx:id="pageCol" text="Страница" prefWidth="90"/>
@@ -63,7 +66,11 @@
                 <Label text="История запросов (SQLite):"/>
                 <Button text="Очистить историю" onAction="#onClearHistoryClicked"/>
             </HBox>
-            <ListView fx:id="historyList" prefHeight="130"/>
+            <ListView fx:id="historyList" prefHeight="130">
+                <placeholder>
+                    <Label text="История пуста"/>
+                </placeholder>
+            </ListView>
         </VBox>
     </bottom>
 </BorderPane>

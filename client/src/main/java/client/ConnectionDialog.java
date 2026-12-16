@@ -15,10 +15,11 @@ public class ConnectionDialog {
             dialog.setHeaderText("Введите параметры сервера");
 
             ButtonType connectBtn = new ButtonType("Подключиться", ButtonBar.ButtonData.OK_DONE);
-            dialog.getDialogPane().getButtonTypes().addAll(connectBtn, ButtonType.CANCEL);
+            ButtonType cancelBtn = new ButtonType("Отмена", ButtonBar.ButtonData.CANCEL_CLOSE);
+            dialog.getDialogPane().getButtonTypes().addAll(connectBtn, cancelBtn);
 
             TextField ipField = new TextField("127.0.0.1");
-            TextField portField = new TextField("8080");
+            TextField portField = new TextField("5555");
 
             GridPane grid = new GridPane();
             grid.setHgap(10);
@@ -51,7 +52,9 @@ public class ConnectionDialog {
     }
 
     private void showError(String msg) {
-        Alert alert = new Alert(Alert.AlertType.ERROR, msg, ButtonType.OK);
+        ButtonType okBtn = new ButtonType("ОК", ButtonBar.ButtonData.OK_DONE);
+        Alert alert = new Alert(Alert.AlertType.ERROR, msg, okBtn);
+        alert.setTitle("Ошибка");
         alert.setHeaderText(null);
         alert.showAndWait();
     }
