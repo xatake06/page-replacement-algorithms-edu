@@ -36,7 +36,7 @@ public class MainPanel {
         stepCol.setCellValueFactory(d -> new SimpleStringProperty(String.valueOf(d.getValue().stepCount())));
         pageCol.setCellValueFactory(d -> new SimpleStringProperty(String.valueOf(d.getValue().page())));
         framesCol.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().frames().toString()));
-        faultCol.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().pageFault() ? "Промах (Fault)" : "Попадание"));
+        faultCol.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().pageFault() ? "Промах" : "Попадание"));
     }
 
     public void initData(Client client, HistoryDB historyDB) {
@@ -106,8 +106,8 @@ public class MainPanel {
             "1. Выберите алгоритм замещения страниц (LRU или Clock).\n" +
             "2. Введите последовательность обращений к страницам через запятую (например: 1, 2, 3, 4).\n" +
             "3. Укажите начальное состояние кадров памяти (пустой кадр обозначается как -1).\n" +
-            "4. Для LRU укажите начальный порядок вызовов (от недавнего к давнему), для Clock — начальные биты обращения (0 или 1).\n" +
-            "5. Нажмите «Рассчитать» для отправки данных на сервер и просмотра пошаговой таблицы."
+            "4. Для LRU укажите начальный порядок вызовов (от недавнего к давнему), для Clock - начальные биты обращения (0 или 1).\n" +
+            "5. Нажмите Рассчитать для отправки данных на сервер и просмотра пошаговой таблицы."
         );
         alert.showAndWait();
     }
