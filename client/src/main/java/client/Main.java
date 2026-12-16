@@ -7,6 +7,8 @@ import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 
+import java.io.InputStream;
+
 public class Main extends Application {
 
     @Override
@@ -20,8 +22,14 @@ public class Main extends Application {
 
         HistoryDB historyDB = new HistoryDB("history.db");
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/main.fxml"));
-        Parent root = loader.load();
+        FXMLLoader loader = new FXMLLoader();
+        Parent root;
+        try (InputStream fxmlStream = Main.class.getResourceAsStream("/main.fxml")) {
+            if (fxmlStream == null) {
+                throw new IllegalStateException("Файл main.fxml не найден в ресурсах!");
+            }
+            root = loader.load(fxmlStream);
+        }
 
         MainPanel controller = loader.getController();
         controller.initData(client, historyDB);
