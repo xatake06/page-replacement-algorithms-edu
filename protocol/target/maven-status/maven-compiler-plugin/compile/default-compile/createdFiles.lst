@@ -1,0 +1,7 @@
+protocol\ReplacementResult.class
+protocol\ReplacementResponse.class
+protocol\StepSnapshot.class
+protocol\ReplacementRequest.class
+protocol\ClockParams.class
+protocol\AlgorithmParams.class
+protocol\LRUParams.class

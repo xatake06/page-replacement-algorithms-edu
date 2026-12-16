@@ -1,0 +1,5 @@
+server\UI.class
+server\AppConfig.class
+server\Logs.class
+server\Server.class
+server\Main.class

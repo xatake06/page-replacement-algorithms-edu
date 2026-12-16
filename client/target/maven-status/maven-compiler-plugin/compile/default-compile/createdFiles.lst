@@ -1,0 +1,9 @@
+client\Client.class
+client\HistoryDB.class
+client\ConnectionDialog.class
+client\MainPanel.class
+client\AppConfig.class
+client\HistoryDB$HistoryRecord.class
+client\Main.class
+client\Launcher.class
+client\MainPanel$1.class

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com" xmlns:fx="http://javafx.com"
+            fx:controller="client.MainPanel">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <left>
+        <VBox spacing="10" prefWidth="300">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Алгоритм:"/>
+            <ComboBox fx:id="algoBox" maxWidth="Infinity" onAction="#onAlgorithmChanged"/>
+
+            <Label text="Последовательность страниц:"/>
+            <TextField fx:id="seqField" text="1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5"/>
+
+            <Label text="Начальные кадры (-1 = пусто):"/>
+            <TextField fx:id="framesField" text="-1, -1, -1, -1, -1"/>
+
+            <Label fx:id="extraLabel" text="Начальный порядок вызовов (LRU):"/>
+            <TextField fx:id="extraField" text=""/>
+
+            <Button text="Рассчитать" maxWidth="Infinity" onAction="#onRunClicked"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            <Separator/>
+            <Button text="Инструкция (F1)" maxWidth="Infinity" onAction="#onHelpClicked"/>
+            <Button text="О программе" maxWidth="Infinity" onAction="#onAboutClicked"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Пошаговое выполнение:"/>
+            <TableView fx:id="resultTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="stepCol" text="Шаг" prefWidth="60"/>
+                    <TableColumn fx:id="pageCol" text="Страница" prefWidth="90"/>
+                    <TableColumn fx:id="framesCol" text="Кадры памяти" prefWidth="250"/>
+                    <TableColumn fx:id="faultCol" text="Статус" prefWidth="150"/>
+                </columns>
+            </TableView>
+            <Label fx:id="statsLabel" text="Ожидание расчёта..."/>
+        </VBox>
+    </center>
+
+    <bottom>
+        <VBox spacing="5">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="История запросов (SQLite):"/>
+                <Button text="Очистить историю" onAction="#onClearHistoryClicked"/>
+            </HBox>
+            <ListView fx:id="historyList" prefHeight="130"/>
+        </VBox>
+    </bottom>
+</BorderPane>
