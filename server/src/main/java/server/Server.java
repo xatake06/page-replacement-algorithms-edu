@@ -11,8 +11,10 @@ import java.io.EOFException;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.net.UnknownHostException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -22,19 +24,22 @@ import algorithms.LRU;
 public class Server {
     private final int port;
     private final UI ui;
+    private final InetAddress ip;
+    private final int backlog = 50;
     private final ExecutorService threadPool = Executors.newCachedThreadPool();
     
     private final LRU lru = new LRU();
     private final Clock clock = new Clock();
 
-    public Server(int port, UI ui) {
+    public Server(int port, UI ui, String ip) throws UnknownHostException {
         this.port = port;
         this.ui = ui;
+        this.ip = InetAddress.getByName(ip);
     }
 
     public void start() throws IOException {
-        try (ServerSocket serverSocket = new ServerSocket(port)) {
-            ui.log("Сервер запущен на порту " + port);
+        try (ServerSocket serverSocket = new ServerSocket(port, backlog, ip)) {
+            ui.log("Сервер запущен на " + ip + ":" + port);
 
             while (true) {
                 Socket clientSocket = serverSocket.accept();

@@ -10,7 +10,8 @@ public class Main {
 			UI ui = new UI(logs);
 			ui.helloMessage();
 			int port = ui.inputPort();
-			new Server(port, ui).start();
+			String ip = ui.inputIP();
+			new Server(port, ui, ip).start();
 		} catch (IOException e) {
 			System.out.println(e.getMessage());
 		} 

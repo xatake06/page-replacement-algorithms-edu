@@ -4,8 +4,10 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.stage.FileChooser;
 import protocol.*;
 
+import java.io.File;
 import java.util.Arrays;
 import java.util.List;
 
@@ -15,6 +17,7 @@ public class MainPanel {
     @FXML private TextField framesField;
     @FXML private Label extraLabel;
     @FXML private TextField extraField;
+    @FXML private Button saveResultBtn;
 
     @FXML private TableView<StepSnapshot> resultTable;
     @FXML private TableColumn<StepSnapshot, String> stepCol;
@@ -27,6 +30,8 @@ public class MainPanel {
 
     private Client client;
     private HistoryDB historyDB;
+    private final FileManager fileManager = new FileManager();
+    private ReplacementResult lastResult;
 
     @FXML
     public void initialize() {
@@ -53,6 +58,49 @@ public class MainPanel {
         } else {
             extraLabel.setText("Начальные биты обращения (0/1):");
             extraField.setText("0, 0, 0, 0, 0");
+        }
+    }
+
+    @FXML
+    private void onLoadFromFileClicked() {
+        FileChooser chooser = new FileChooser();
+        chooser.setTitle("Загрузить исходные данные");
+        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Текстовые файлы (*.txt)", "*.txt"));
+
+        File file = chooser.showOpenDialog(seqField.getScene().getWindow());
+        if (file == null) return;
+
+        try {
+            FileManager.InputData data = fileManager.loadInput(file);
+            algoBox.setValue(data.algorithm());
+            onAlgorithmChanged();
+            seqField.setText(data.sequence());
+            framesField.setText(data.frames());
+            extraField.setText(data.extra());
+        } catch (Exception ex) {
+            showError("Не удалось загрузить файл: " + ex.getMessage());
+        }
+    }
+
+    @FXML
+    private void onSaveResultClicked() {
+        if (lastResult == null) {
+            showError("Сначала выполните расчёт.");
+            return;
+        }
+
+        FileChooser chooser = new FileChooser();
+        chooser.setTitle("Сохранить результат расчёта");
+        chooser.setInitialFileName("result_" + lastResult.algorithmName().toLowerCase() + ".txt");
+        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Текстовые файлы (*.txt)", "*.txt"));
+
+        File file = chooser.showSaveDialog(resultTable.getScene().getWindow());
+        if (file == null) return;
+
+        try {
+            fileManager.saveResult(file, lastResult);
+        } catch (Exception ex) {
+            showError("Не удалось сохранить файл: " + ex.getMessage());
         }
     }
 
@@ -106,7 +154,8 @@ public class MainPanel {
             "2. Введите последовательность обращений к страницам через запятую (например: 1, 2, 3, 4).\n" +
             "3. Укажите начальное состояние кадров памяти (пустой кадр обозначается как -1).\n" +
             "4. Для LRU укажите начальный порядок вызовов (от недавнего к давнему), для Clock - начальные биты обращения (0 или 1).\n" +
-            "5. Нажмите Рассчитать для отправки данных на сервер и просмотра пошаговой таблицы."
+            "5. Нажмите Рассчитать для отправки данных на сервер и просмотра пошаговой таблицы.\n" +
+            "6. Вы можете загрузить исходные данные из .txt (строки: алгоритм, последовательность, кадры, доп. параметр) и сохранить результат в файл."
         );
         alert.showAndWait();
     }
@@ -131,6 +180,9 @@ public class MainPanel {
             return;
         }
         ReplacementResult res = response.result();
+        this.lastResult = res;
+        saveResultBtn.setDisable(false);
+
         resultTable.getItems().setAll(res.steps());
         statsLabel.setText(String.format("Алгоритм: %s | Всего страничных прерываний: %d",
             res.algorithmName(), res.totalPageFaults()));

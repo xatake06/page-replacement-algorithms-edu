@@ -28,6 +28,7 @@
             <TextField fx:id="extraField" text=""/>
 
             <Button text="Рассчитать" maxWidth="Infinity" onAction="#onRunClicked"/>
+            <Button text="Загрузить из файла (.txt)" maxWidth="Infinity" onAction="#onLoadFromFileClicked"/>
 
             <Region VBox.vgrow="ALWAYS"/>
             <Separator/>
@@ -53,7 +54,10 @@
                     <TableColumn fx:id="faultCol" text="Статус" prefWidth="150"/>
                 </columns>
             </TableView>
-            <Label fx:id="statsLabel" text="Ожидание расчёта..."/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label fx:id="statsLabel" text="Ожидание расчёта..." maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                <Button fx:id="saveResultBtn" text="Сохранить результат (.txt)" disable="true" onAction="#onSaveResultClicked"/>
+            </HBox>
         </VBox>
     </center>
 

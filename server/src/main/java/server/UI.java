@@ -1,6 +1,8 @@
 package server;
 
 import java.util.Scanner;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
@@ -23,6 +25,30 @@ public class UI {
 		printlnFormatted("Выполнена студентом: Филипповым Глебом Васильевичем 443 группы.");
 		printlnFormatted("Версия: " + AppConfig.getVersion());
 	}
+	public String inputIP() {
+	    @SuppressWarnings("resource")
+	    Scanner scanner = new Scanner(System.in);
+	    while (true) {
+	        printlnFormatted("Введите айпи: ");
+	        String input = scanner.nextLine().trim();
+	        if (!input.matches("^[0-9a-fA-F:.]+$")) {
+	            printlnFormatted("Ошибка, введите правильный айпи!");
+	            continue; 
+	        }
+	        if (input.contains(".") && !input.contains(":") && input.split("\\.").length != 4) {
+	            printlnFormatted("Ошибка, введите правильный айпи!");
+	            continue;
+	        }
+
+	        try {
+	            InetAddress.getByName(input);
+	            return input;
+	        } catch (UnknownHostException e) {
+	            printlnFormatted("Ошибка, введите правильный айпи!");
+	        }
+	    }
+	}
+
 	public int inputPort() {
 		@SuppressWarnings("resource")
 		Scanner scanner = new Scanner(System.in);
